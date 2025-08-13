@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Greeting App</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f4f8;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background: #fff;
+            padding: 2rem 3rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        input[type="text"] {
+            padding: 0.5rem;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            width: 200px;
+            margin-bottom: 1rem;
+        }
+        button {
+            padding: 0.5rem 1.5rem;
+            background: #0078d7;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        button:hover {
+            background: #005fa3;
+        }
+        #greeting {
+            margin-top: 1.5rem;
+            font-size: 1.2rem;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Greeting App</h2>
+        <form id="greetingForm">
+            <input type="text" id="nameInput" placeholder="Enter your name" required />
+            <br />
+            <button type="submit">Greet Me</button>
+        </form>
+        <div id="greeting"></div>
+    </div>
+    <script>
+        document.getElementById('greetingForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            var name = document.getElementById('nameInput').value.trim();
+            var greetingDiv = document.getElementById('greeting');
+            if (name) {
+                greetingDiv.textContent = 'Hello, ' + name + '!';
+            } else {
+                greetingDiv.textContent = '';
+            }
+        });
+    </script>
+</body>
+</html>
